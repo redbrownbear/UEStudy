@@ -6,19 +6,19 @@
 #include "Blueprint/UserWidget.h"
 #include "Components/VerticalBox.h"
 
-#include "UI/UI_PlayerStatus.h"
+#include "UI/InGame/UI_PlayerStatus.h"
 
 #include "Actors/Items/Environment/UsableActor.h"
 #include "Data/PawnStatusData.h"
 
-#include "DDHUDWidget.generated.h"
+#include "UI_InGameWidget.generated.h"
 
 /**
  * 
  */
 
 UCLASS()
-class PROJECTDD_API UDDHUDWidget : public UUserWidget
+class PROJECTDD_API UUI_InGameWidget : public UUserWidget
 {
 	GENERATED_BODY()
 

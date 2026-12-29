@@ -1,10 +1,10 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/HUD/DDHUDWidget.h"
+#include "UI_InGameWidget.h"
 #include "Components/TextBlock.h"
 
-void UDDHUDWidget::NativeConstruct()
+void UUI_InGameWidget::NativeConstruct()
 {
 	AUsableActorDescVerticalBox = Cast<UVerticalBox>(GetWidgetFromName(TEXT("AUsableActorDescVerticalBox")));
 	if (!AUsableActorDescVerticalBox)
@@ -19,7 +19,7 @@ void UDDHUDWidget::NativeConstruct()
 		return;
 	}
 
-	UIPlayerStatClass = Cast<UUI_PlayerStatus>(GetWidgetFromName(TEXT("UI_Player_Status")));
+	UIPlayerStatClass = Cast<UUI_PlayerStatus>(GetWidgetFromName(TEXT("UI_PlayerStatus")));
 	if (!UIPlayerStatClass)
 	{
 		check(false);
@@ -27,7 +27,7 @@ void UDDHUDWidget::NativeConstruct()
 	}
 }
 
-void UDDHUDWidget::AddUsableActor(AUsableActor* NewActor)
+void UUI_InGameWidget::AddUsableActor(AUsableActor* NewActor)
 {
 	//하나만 표기
 	if (AUsableActorDescVerticalBox->GetChildAt(0) != nullptr)
@@ -45,7 +45,7 @@ void UDDHUDWidget::AddUsableActor(AUsableActor* NewActor)
 	}
 }
 
-void UDDHUDWidget::RemoveUseActor()
+void UUI_InGameWidget::RemoveUseActor()
 {
 	if (AUsableActorDescVerticalBox->GetChildAt(0) == nullptr)
 		return;
@@ -56,7 +56,7 @@ void UDDHUDWidget::RemoveUseActor()
 	}
 }
 
-void UDDHUDWidget::RemoveUsableActorsAll()
+void UUI_InGameWidget::RemoveUsableActorsAll()
 {
 	if (AUsableActorDescVerticalBox->GetChildAt(0) != nullptr)
 	{
@@ -64,7 +64,7 @@ void UDDHUDWidget::RemoveUsableActorsAll()
 	}
 }
 
-void UDDHUDWidget::ShowEmergencyMessage(const FString& Message, float Duration)
+void UUI_InGameWidget::ShowEmergencyMessage(const FString& Message, float Duration)
 {
 	//하나만 표기
 	if (AStatusDescVerticalBox->GetChildAt(0) != nullptr)
@@ -79,11 +79,11 @@ void UDDHUDWidget::ShowEmergencyMessage(const FString& Message, float Duration)
 		}
 
 		AStatusDescVerticalBox->AddChild(ActorDescWidget);
-		GetWorld()->GetTimerManager().SetTimer(MessageTimerHandle, this, &UDDHUDWidget::RemoveEmergencyMessage, Duration, false);
+		GetWorld()->GetTimerManager().SetTimer(MessageTimerHandle, this, &UUI_InGameWidget::RemoveEmergencyMessage, Duration, false);
 	}
 }
 
-void UDDHUDWidget::RemoveEmergencyMessage()
+void UUI_InGameWidget::RemoveEmergencyMessage()
 {
 	if (AStatusDescVerticalBox->GetChildAt(0) != nullptr)
 	{
@@ -93,7 +93,7 @@ void UDDHUDWidget::RemoveEmergencyMessage()
 	GetWorld()->GetTimerManager().ClearTimer(MessageTimerHandle);
 }
 
-void UDDHUDWidget::UpdateStatus(FPawnStatusTableRow Status)
+void UUI_InGameWidget::UpdateStatus(FPawnStatusTableRow Status)
 {
 	UIPlayerStatClass->SetDrawUI(Status);
 }

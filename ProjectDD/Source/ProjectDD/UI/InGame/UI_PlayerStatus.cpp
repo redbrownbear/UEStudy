@@ -1,7 +1,7 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 
-#include "UI/UI_PlayerStatus.h"
+#include "UI/InGame/UI_PlayerStatus.h"
 #include "SubSystem/ItemInventorySubsystem.h"
 
 void UUI_PlayerStatus::SetDrawUI(FPawnStatusTableRow Status)
